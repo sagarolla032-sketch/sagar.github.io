@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sagar — Web Design & Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#101820;
+    --paper:#edf1ec;
+    --panel:#dee6e0;
+    --teal:#0f6e7c;
+    --teal-deep:#0a4d57;
+    --amber:#d98a4a;
+    --line: rgba(16,24,32,0.15);
+    --line-soft: rgba(16,24,32,0.08);
+    --font-serif:'Instrument Serif', serif;
+    --font-sans:'Manrope', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--font-sans); font-size:17px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--teal); color:var(--paper); }
+  a{ color:inherit; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 34px; }
+  @media (max-width:720px){ .wrap{ padding:0 20px; } }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+
+  /* ---------- LOGO (shared) ---------- */
+  .logomark{ width:34px; height:34px; flex:none; }
+  .logomark path{ fill:none; stroke:var(--ink); stroke-width:2.6; stroke-linecap:round; }
+  .logomark circle{ fill:var(--amber); }
+
+  /* ---------- NAV ---------- */
+  header.top{
+    position:sticky; top:0; z-index:50;
+    background:rgba(237,241,236,0.92); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar{ display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand .name{ font-family:var(--font-serif); font-size:24px; font-style:italic; }
+  .brand .name b{ font-style:normal; font-weight:700; font-family:var(--font-sans); font-size:13px; display:block; letter-spacing:0.06em; color:var(--teal-deep); margin-top:-2px; }
+  nav.links{ display:flex; gap:32px; font-size:15px; font-weight:600; }
+  nav.links a{ text-decoration:none; opacity:0.72; transition:opacity .2s; }
+  nav.links a:hover{ opacity:1; }
+  .nav-cta{ border:1.5px solid var(--ink); padding:9px 18px; text-decoration:none; font-size:14.5px; font-weight:700; transition:background .2s,color .2s; }
+  .nav-cta:hover{ background:var(--ink); color:var(--paper); }
+  @media (max-width:840px){ nav.links{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:50px 0 0; }
+  .hero-grid{ display:grid; grid-template-columns:1fr 0.95fr; gap:56px; align-items:center; padding-bottom:64px; border-bottom:1px solid var(--line); }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; padding-bottom:44px; } }
+
+  .kicker{ font-size:14px; font-weight:700; color:var(--teal-deep); margin:0 0 20px; display:flex; align-items:center; gap:10px; letter-spacing:0.01em; }
+  .kicker .bar{ width:22px; height:2px; background:var(--teal-deep); }
+
+  h1.headline{ font-family:var(--font-serif); font-weight:400; font-size:clamp(42px,5.4vw,70px); line-height:1.04; letter-spacing:0; margin:0 0 26px; }
+  h1.headline .i{ font-style:italic; color:var(--teal); }
+
+  .hero-sub{ font-size:18.5px; line-height:1.7; max-width:46ch; color:#2a332f; margin:0 0 34px; }
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+  .btn-primary{ background:var(--ink); color:var(--paper); text-decoration:none; padding:9px 18px; font-weight:700;    border-radius: 12px; font-size:15px; display:inline-block; transition:background .2s; }
+  .btn-primary:hover{ background:var(--teal-deep); }
+  .btn-text{ text-decoration:none; font-weight:700; font-size:15px; border-bottom:1.5px solid var(--ink); padding-bottom:2px; }
+
+  /* Browser mockup */
+  .mock{ border:1.5px solid var(--ink); background:var(--panel); }
+  .mock-bar{ display:flex; align-items:center; gap:8px; padding:12px 14px; border-bottom:1.5px solid var(--ink); }
+  .mock-bar .dot{ width:9px; height:9px; border:1.5px solid var(--ink); border-radius:50%; }
+  .mock-bar .url{ flex:1; margin-left:8px; background:var(--paper); border:1px solid var(--line); font-size:12px; padding:5px 10px; color:#5c655f; font-family:var(--font-sans); }
+  .mock-body{ padding:22px; }
+  .mock-wave{ width:100%; height:110px; display:block; }
+  .mock-row{ height:13px; background:var(--line); margin-top:14px; }
+  .mock-row.w1{ width:55%; }
+  .mock-row.w2{ width:82%; margin-top:8px; }
+  .mock-cta{ margin-top:16px; height:34px; width:120px; background:var(--teal); }
+
+  .hero-meta{ display:flex; padding:26px 0; }
+  .hero-meta .m{ flex:1; padding:0 26px; border-left:1px solid var(--line); }
+  .hero-meta .m:first-child{ border-left:none; padding-left:0; }
+  .hero-meta .num{ font-family:var(--font-serif); font-size:30px; color:var(--teal-deep); line-height:1; }
+  .hero-meta .lbl{ font-size:13.5px; color:#4b544e; margin-top:6px; }
+  @media (max-width:700px){ .hero-meta{ flex-wrap:wrap; } .hero-meta .m{ flex:1 1 40%; padding:14px 0; border-left:none; border-top:1px solid var(--line); } }
+
+  /* ---------- SECTION ---------- */
+  .section{ padding:52px 0; border-bottom:1px solid var(--line); }
+  @media (max-width:720px){ .section{ padding:58px 0; } }
+  .sec-head{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:40px; margin-bottom:52px; }
+  @media (max-width:800px){ .sec-head{ grid-template-columns:1fr; } }
+  .sec-head h2{ font-family:var(--font-serif); font-weight:400; font-size:clamp(30px,3.2vw,42px); margin:0; line-height:1.15; }
+  .sec-head p{ font-size:16.5px; color:#3a423c; max-width:46ch; margin:0; align-self:end; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:56px; align-items:start; }
+  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-badge{ border:1.5px solid var(--ink); aspect-ratio:1; display:flex; align-items:center; justify-content:center; background:var(--panel); position:relative; overflow:hidden; }
+  .about-badge img{ width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.05); }
+  .about-badge::after{ content:''; position:absolute; inset:0; background:linear-gradient(160deg, rgba(15,110,124,0.55), rgba(16,24,32,0.75)); mix-blend-mode:multiply; }
+  .about-badge .mark-overlay{ position:absolute; z-index:2; width:34%; }
+  .about-badge .mark-overlay path{ stroke:var(--paper); }
+  .about-badge .mark-overlay circle{ fill:var(--amber); }
+  .about-caption{ font-size:12.5px; color:#4b544e; margin-top:10px; letter-spacing:0.01em; }
+  .about-copy p{ font-size:17px; color:#242c27; margin:0 0 18px; max-width:58ch; }
+  .about-copy .sign{ font-family:var(--font-serif); font-style:italic; font-size:26px; margin-top:20px; color:var(--teal-deep); }
+  .about-list{ margin-top:30px; display:flex; flex-direction:column; }
+  .about-item{ display:grid; grid-template-columns:90px 1fr; gap:20px; padding:16px 0; border-top:1px solid var(--line); }
+  .about-item:last-child{ border-bottom:1px solid var(--line); }
+  .about-item .yr{ font-size:14px; color:var(--teal-deep); font-weight:700; }
+  .about-item .what b{ display:block; font-size:15.5px; }
+  .about-item .what span{ font-size:14px; color:#4b544e; }
+
+  /* ---------- SERVICES ---------- */
+  .idx-table{ border-top:1px solid var(--line); }
+  .idx-row{ display:grid; grid-template-columns:52px 1fr 1fr auto; gap:24px; padding:26px 0; border-bottom:1px solid var(--line); align-items:center; }
+  @media (max-width:800px){ .idx-row{ grid-template-columns:36px 1fr; } .idx-row .idx-desc, .idx-row .idx-tags{ grid-column:2; } }
+  .idx-row .idx-num{ font-family:var(--font-serif); font-style:italic; color:var(--teal-deep); font-size:17px; }
+  .idx-row h3{ font-family:var(--font-serif); font-weight:400; font-size:25px; margin:0; }
+  .idx-row .idx-desc p{ margin:0; color:#3a423c; font-size:15px; max-width:48ch; }
+  .idx-row .idx-tags{ display:flex; gap:8px; justify-self:end; flex-wrap:wrap; }
+  .idx-row .idx-tags span{ font-size:12.5px; border:1px solid var(--line); padding:4px 10px; color:#4b544e; }
+
+  /* ---------- WORK ---------- */
+  .work-cover{ position:relative; height:280px; margin-bottom:44px; border:1.5px solid var(--ink); overflow:hidden; }
+  .work-cover img{ width:100%; height:100%; object-fit:cover; filter:saturate(0.85) contrast(1.05); }
+  .work-cover::after{ content:''; position:absolute; inset:0; background:linear-gradient(100deg, rgba(16,24,32,0.72), rgba(15,110,124,0.35) 60%, transparent); }
+  .work-cover .wc-label{ position:absolute; left:28px; bottom:24px; z-index:2; color:var(--paper); font-family:var(--font-serif); font-style:italic; font-size:26px; }
+  @media (max-width:600px){ .work-cover{ height:200px; } }
+  .work-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1.5px; background:var(--line); border:1px solid var(--line); }
+  @media (max-width:720px){ .work-grid{ grid-template-columns:1fr; } }
+  .work-card{ background:var(--paper); padding:38px 32px; min-height:240px; display:flex; flex-direction:column; justify-content:space-between; }
+  .work-card .wc-top{ display:flex; justify-content:space-between; font-size:13px; color:var(--teal-deep); font-weight:700; }
+  .work-card h3{ font-family:var(--font-serif); font-weight:400; font-size:27px; margin:18px 0 10px; }
+  .work-card p{ margin:0; color:#3a423c; font-size:14.5px; max-width:44ch; }
+  .work-card.accent{ background:var(--teal); color:var(--paper); }
+  .work-card.accent p{ color:#d8ecee; }
+  .work-card.accent .wc-top{ color:#bfe4e8; }
+  .work-card.ink{ background:var(--ink); color:var(--paper); }
+  .work-card.ink p{ color:#c9d1cb; }
+  .work-card.ink .wc-top{ color:#e6b98a; }
+
+  /* ---------- TESTIMONIAL ---------- */
+  .testi{ padding:50px 0; border-bottom:1px solid var(--line); }
+  .testi blockquote{ font-family:var(--font-serif); font-weight:400; font-style:italic; font-size:clamp(26px,3.4vw,38px); line-height:1.4; max-width:24ch; margin:0 0 28px; }
+  .testi-attr{ display:flex; align-items:center; gap:12px; font-size:15px; font-weight:600; }
+  .testi-attr .dot{ width:8px; height:8px; background:var(--amber); border-radius:50%; }
+
+  /* ---------- PRICING ---------- */
+  .pricing-grid{ display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--line); }
+  @media (max-width:900px){ .pricing-grid{ grid-template-columns:1fr; } }
+  .plan{ padding:38px 28px; border-right:1px solid var(--line); }
+  .plan:last-child{ border-right:none; }
+  @media (max-width:900px){ .plan{ border-right:none; border-bottom:1px solid var(--line); } .plan:last-child{ border-bottom:none; } }
+  .plan.featured{ background:var(--ink); color:var(--paper); }
+  .plan .plan-name{ font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--teal-deep); margin-bottom:16px; }
+  .plan.featured .plan-name{ color:#7fc9d1; }
+  .plan .plan-price{ font-family:var(--font-serif); font-size:42px; margin-bottom:4px; }
+  .plan .plan-note{ font-size:13.5px; color:#4b544e; margin-bottom:24px; }
+  .plan.featured .plan-note{ color:#a9b3ad; }
+  .plan ul{ list-style:none; margin:0 0 30px; padding:0; display:flex; flex-direction:column; gap:11px; }
+  .plan li{ font-size:14.5px; padding-left:18px; position:relative; color:#232b26; }
+  .plan.featured li{ color:#dfe4e0; }
+  .plan li::before{ content:'·'; position:absolute; left:0; font-weight:800; color:var(--teal-deep); }
+  .plan.featured li::before{ color:var(--amber); }
+  .plan-cta{ display:block; text-align:center; padding:13px; border:1.5px solid var(--ink); text-decoration:none; font-weight:700; font-size:14.5px; color:var(--ink); transition:background .2s,color .2s; }
+  .plan-cta:hover{ background:var(--ink); color:var(--paper); }
+  .plan.featured .plan-cta{ border-color:var(--amber); color:var(--ink); background:var(--amber); }
+  .plan.featured .plan-cta:hover{ background:#e6a06a; }
+
+  /* ---------- FAQ ---------- */
+  .faq-item{ border-top:1px solid var(--line); padding:22px 0; }
+  .faq-item:last-child{ border-bottom:1px solid var(--line); }
+  .faq-item summary{ cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; font-family:var(--font-serif); font-size:20px; font-weight:400; }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{ content:'+'; font-size:22px; color:var(--teal-deep); transition:transform .25s; }
+  .faq-item[open] summary::after{ transform:rotate(45deg); }
+  .faq-item p{ margin:14px 0 0; color:#3a423c; font-size:15px; max-width:60ch; }
+
+  /* ---------- FOOTER ---------- */
+  footer.cta-block{ background:var(--ink); color:var(--paper); padding:50px 0 46px; }
+  .cta-inner{ display:grid; grid-template-columns:1.2fr 1fr; gap:50px; padding-bottom:56px; border-bottom:1px solid rgba(237,241,236,0.2); }
+  @media (max-width:800px){ .cta-inner{ grid-template-columns:1fr; } }
+  footer.cta-block h2{ font-family:var(--font-serif); font-weight:400; font-size:clamp(32px,4vw,50px); margin:0 0 22px; line-height:1.1; }
+  footer.cta-block h2 .i{ font-style:italic; color:var(--amber); }
+  footer.cta-block .cta-copy{ font-size:16.5px; color:#c4cbc6; max-width:44ch; margin:0 0 28px; }
+  .btn-invert{ background:var(--amber); color:var(--ink); text-decoration:none; padding:12px 18px; border-radius: 12px;font-weight:700; font-size:15px; display:inline-block; }
+  .contact-list{ display:flex; flex-direction:column; gap:15px; font-size:15.5px; }
+  .contact-list a{ text-decoration:none; color:var(--paper); border-bottom:1px solid rgba(237,241,236,0.35); padding-bottom:2px; width:fit-content; }
+  .foot-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:26px; font-size:13px; color:#8f9791; flex-wrap:wrap; gap:10px; }
+  .foot-bottom .brand .name{ color:var(--paper); font-size:17px; }
+  .foot-bottom .logomark path{ stroke:var(--paper); }
+  .foot-bottom .brand{ opacity:0.85; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap topbar">
+    <div class="brand">
+      <svg class="logomark" viewBox="0 0 32 32"><circle cx="25" cy="8" r="3"/><path d="M4,24 C4,14 11,14 15,20 C19,26 27,26 27,15"/></svg>
+      <div class="name">Sagar<b>WEB DESIGN &amp; DEVELOPMENT</b></div>
+    </div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Let's talk</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker"><span class="bar"></span>WEB DESIGNER &amp; DEVELOPER</p>
+      <h1 class="headline">Hi, I'm Sagar. I build <span class="i">websites that work</span> for your business</h1>
+      <p class="hero-sub">I design and develop clean, fast websites for small businesses and founders — from the first idea to a site that's live, loads quickly, and actually brings in enquiries.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#contact">Start your project</a>
+        <a class="btn-text" href="#work">See my work</a>
+      </div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="mock-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <div class="url">yourbrand.com</div>
+      </div>
+      <div class="mock-body">
+        <svg class="mock-wave" viewBox="0 0 400 110" preserveAspectRatio="none">
+          <path d="M0,70 C50,30 90,90 140,60 C190,30 230,90 280,55 C320,28 360,70 400,50" fill="none" stroke="#0f6e7c" stroke-width="3"/>
+          <path d="M0,90 C50,60 90,100 140,80 C190,58 230,100 280,78 C320,60 360,90 400,72" fill="none" stroke="#d98a4a" stroke-width="2" opacity="0.6"/>
+        </svg>
+        <div class="mock-row w1"></div>
+        <div class="mock-row w2"></div>
+        <div class="mock-cta"></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap hero-meta">
+    <div class="m"><div class="num">40+</div><div class="lbl">Websites designed and shipped</div></div>
+    <div class="m"><div class="num">3 yrs</div><div class="lbl">Building for small businesses</div></div>
+    <div class="m"><div class="num">2–4 wks</div><div class="lbl">Typical turnaround</div></div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="about-badge">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="Laptop with code on screen, on a working desk" loading="lazy">
+        <svg class="mark-overlay" viewBox="0 0 120 120"><circle cx="88" cy="30" r="7"/><path d="M12,90 C12,55 40,55 55,75 C70,95 100,95 100,58" fill="none" stroke-width="6" stroke-linecap="round"/></svg>
+      </div>
+      <div class="about-caption">Photo: Christopher Gower / Unsplash</div>
+    </div>
+    <div>
+      <div class="sec-head" style="grid-template-columns:1fr; margin-bottom:26px;">
+        <h2>About me</h2>
+      </div>
+      <div class="about-copy">
+        <p>I'm Sagar, an independent web designer and developer. I work directly with founders and small business owners — no account managers, no middlemen — just one person who designs your site, writes the code, and stays around after launch.</p>
+        <p>My approach is simple: understand what your business actually needs, keep the design clean and fast, and build something you can genuinely maintain and grow with.</p>
+        <div class="sign">— Sagar</div>
+      </div>
+      <div class="about-list">
+        <div class="about-item"><div class="yr">2023 →</div><div class="what"><b>Independent Web Studio</b><span>Design & development for small businesses and startups</span></div></div>
+        <div class="about-item"><div class="yr">2021 – 23</div><div class="what"><b>Front-end Developer</b><span>Built and maintained client websites at a digital agency</span></div></div>
+        <div class="about-item"><div class="yr">2020</div><div class="what"><b>Started freelancing</b><span>First client projects alongside web development studies</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What I can build for you</h2>
+      <p>From a simple one-page site to a full online store — design and development, handled end to end.</p>
+    </div>
+    <div class="idx-table">
+      <div class="idx-row">
+        <div class="idx-num">01</div>
+        <h3>Website design</h3>
+        <div class="idx-desc"><p>A custom look for your brand — not a recycled template — designed around what you sell and who you sell to.</p></div>
+        <div class="idx-tags"><span>UI/UX</span><span>Branding</span></div>
+      </div>
+      <div class="idx-row">
+        <div class="idx-num">02</div>
+        <h3>Front-end development</h3>
+        <div class="idx-desc"><p>Fast, responsive code that looks right on every screen, from a phone to a desktop monitor.</p></div>
+        <div class="idx-tags"><span>React</span><span>Performance</span></div>
+      </div>
+      <div class="idx-row">
+        <div class="idx-num">03</div>
+        <h3>E-commerce stores</h3>
+        <div class="idx-desc"><p>Product pages, cart and checkout set up properly, so people can actually buy from you online.</p></div>
+        <div class="idx-tags"><span>Shopify</span><span>Payments</span></div>
+      </div>
+      <div class="idx-row">
+        <div class="idx-num">04</div>
+        <h3>Landing pages</h3>
+        <div class="idx-desc"><p>Focused, single-page sites built to convert visitors for a launch, campaign or offer.</p></div>
+        <div class="idx-tags"><span>Conversion</span></div>
+      </div>
+      <div class="idx-row">
+        <div class="idx-num">05</div>
+        <h3>Maintenance & support</h3>
+        <div class="idx-desc"><p>Content updates, small fixes and monitoring, so your site keeps running after launch day.</p></div>
+        <div class="idx-tags"><span>CMS</span><span>Support</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Recent projects</h2>
+      <p>A few examples of the kind of work I do — swap these for your own case studies.</p>
+    </div>
+    <div class="work-cover">
+      <img src="https://images.unsplash.com/photo-1754548930550-be9fa88874f4?fm=jpg&q=80&w=1600&auto=format&fit=crop" alt="Multi-monitor coding setup showing website development in progress" loading="lazy">
+      <div class="wc-label">Built, tested, shipped.</div>
+    </div>
+    <div class="work-grid">
+      <div class="work-card">
+        <div class="wc-top"><span>Retail</span><span>E-commerce</span></div>
+        <h3>Vastram Handloom</h3>
+        <p>An online store for a handloom brand that doubled its online orders within three months of launch.</p>
+      </div>
+      <div class="work-card accent">
+        <div class="wc-top"><span>Healthcare</span><span>Website</span></div>
+        <h3>ClinicNest</h3>
+        <p>A simple appointment booking site for a local clinic, designed for patients who aren't tech-savvy.</p>
+      </div>
+      <div class="work-card ink">
+        <div class="wc-top"><span>Real Estate</span><span>Website</span></div>
+        <h3>Bhumi Properties</h3>
+        <p>A listings site with virtual tours that made browsing available properties genuinely effortless.</p>
+      </div>
+      <div class="work-card">
+        <div class="wc-top"><span>Education</span><span>Website</span></div>
+        <h3>Adhyayan Academy</h3>
+        <p>A course catalog and enquiry form that gave a growing coaching institute a proper digital presence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testi">
+  <div class="wrap">
+    <blockquote>"Sagar understood exactly what we needed and delivered a site that actually brings us enquiries every week."</blockquote>
+    <div class="testi-attr"><span class="dot"></span> Rohit Sharma, Founder — Bhumi Properties</div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Simple pricing</h2>
+      <p>Every package includes design, development and two weeks of support after launch.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="plan">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">₹15,000</div>
+        <div class="plan-note">A single-page or small site</div>
+        <ul>
+          <li>Custom design, up to 3 pages</li>
+          <li>Mobile-responsive build</li>
+          <li>Basic SEO setup</li>
+          <li>2 weeks of support</li>
+        </ul>
+        <a class="plan-cta" href="#contact">Get started</a>
+      </div>
+      <div class="plan featured">
+        <div class="plan-name">Growth</div>
+        <div class="plan-price">₹35,000</div>
+        <div class="plan-note">Most businesses pick this</div>
+        <ul>
+          <li>Custom design, up to 8 pages</li>
+          <li>CMS so you can edit content</li>
+          <li>SEO & speed optimisation</li>
+          <li>1 month of support</li>
+          <li>Analytics setup</li>
+        </ul>
+        <a class="plan-cta" href="#contact">Get started</a>
+      </div>
+      <div class="plan">
+        <div class="plan-name">Custom</div>
+        <div class="plan-price">Let's talk</div>
+        <div class="plan-note">E-commerce or larger builds</div>
+        <ul>
+          <li>Unlimited pages & features</li>
+          <li>E-commerce / payments setup</li>
+          <li>Ongoing maintenance option</li>
+          <li>Flexible timeline</li>
+        </ul>
+        <a class="plan-cta" href="#contact">Talk to me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Questions I get asked</h2>
+      <p>Anything else — just message me directly using the contact details below.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>How long will my website take?</summary>
+        <p>Most projects launch in 2 to 4 weeks depending on scope. You'll get a clear timeline before any work begins.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do you redesign existing websites?</summary>
+        <p>Yes — I regularly rebuild older sites with a fresh design and better performance, keeping what already works.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What happens after the site goes live?</summary>
+        <p>Every package includes a support window. After that, I offer simple monthly maintenance if you'd like ongoing help.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I pay in instalments?</summary>
+        <p>Yes — usually 50% upfront to begin, and 50% on delivery. Larger projects can be split into more milestones.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="cta-block" id="contact">
+  <div class="wrap">
+    <div class="cta-inner">
+      <div>
+        <h2>Let's build your <span class="i">website</span></h2>
+        <p class="cta-copy">Tell me a bit about your business — I'll get back to you within a day with next steps.</p>
+        <a class="btn-invert" href="mailto:hello@sagar.dev">Write to hello@sagar.dev</a>
+      </div>
+      <div class="contact-list">
+        <a href="tel:+919999999999">+91 9660108688</a>
+        <a href="mailto:sagarolla032@gmail.com">sagarolla032@gmail.com</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Instagram</a>
+        <a href="#">GitHub</a>
+      </div>
+    </div>
+    <div class="wrap foot-bottom" style="padding:0;">
+      <div class="brand">
+        <svg class="logomark" viewBox="0 0 32 32"><circle cx="25" cy="8" r="3" fill="#d98a4a"/><path d="M4,24 C4,14 11,14 15,20 C19,26 27,26 27,15"/></svg>
+        <div class="name">Sagar</div>
+      </div>
+      <span>© 2026 Sagar. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
